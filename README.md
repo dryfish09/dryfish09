@@ -4,7 +4,7 @@ I am a 13 years old (2026) developer who loves C++
 
 GitHub username: dryfish09
 
-C++ skill status: beginner (`beginner++ && advanced--`)
+C++ skill status: beginner 
 
 Thing that I love: **Coding C++, review code, playing Roblox games**
 ### Roadmap:
@@ -12,7 +12,7 @@ Thing that I love: **Coding C++, review code, playing Roblox games**
 - [ ] learn C#
 - [ ] do some *huge* projects
 ### Fun fact:
-- I started coding journey at 11, with Python, than C++
+- I started coding journey at 11, with Python, then C++
 - I'm not good at English, hate typo but couldn't prevent it
 
 **Made with love by dryfish09, written with all of my English skill**
