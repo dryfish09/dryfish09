@@ -1,0 +1,541 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="1020" viewBox="0 0 850 1020">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#161b22;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#58a6ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#bc8cff;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1c2128;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#161b22;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#58a6ff;stop-opacity:0.15" />
+      <stop offset="50%" style="stop-color:#bc8cff;stop-opacity:0.2" />
+      <stop offset="100%" style="stop-color:#58a6ff;stop-opacity:0.15" />
+    </linearGradient>
+    <linearGradient id="funGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f0883e;stop-opacity:0.15" />
+      <stop offset="100%" style="stop-color:#f85149;stop-opacity:0.1" />
+    </linearGradient>
+    <linearGradient id="rainbowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#58a6ff"/>
+      <stop offset="25%" style="stop-color:#bc8cff"/>
+      <stop offset="50%" style="stop-color:#f0883e"/>
+      <stop offset="75%" style="stop-color:#3fb950"/>
+      <stop offset="100%" style="stop-color:#58a6ff"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="neonGlow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    /* === BUBBLES === */
+    @keyframes float1 {
+      0% { transform: translateY(0px); opacity: 0.15; }
+      50% { transform: translateY(-15px); opacity: 0.3; }
+      100% { transform: translateY(0px); opacity: 0.15; }
+    }
+    @keyframes float2 {
+      0% { transform: translateY(0px); opacity: 0.12; }
+      50% { transform: translateY(-20px); opacity: 0.25; }
+      100% { transform: translateY(0px); opacity: 0.12; }
+    }
+    @keyframes float3 {
+      0% { transform: translateY(0px); opacity: 0.1; }
+      50% { transform: translateY(-10px); opacity: 0.22; }
+      100% { transform: translateY(0px); opacity: 0.1; }
+    }
+    @keyframes float4 {
+      0% { transform: translateY(0px); opacity: 0.08; }
+      50% { transform: translateY(-12px); opacity: 0.18; }
+      100% { transform: translateY(0px); opacity: 0.08; }
+    }
+
+    /* === FISH SWIM === */
+    @keyframes swim1 {
+      0% { transform: translateX(0px) translateY(0px); }
+      25% { transform: translateX(10px) translateY(-5px); }
+      50% { transform: translateX(20px) translateY(0px); }
+      75% { transform: translateX(10px) translateY(5px); }
+      100% { transform: translateX(0px) translateY(0px); }
+    }
+    @keyframes swim2 {
+      0% { transform: translateX(0px) translateY(0px) scale(0.7); }
+      25% { transform: translateX(-8px) translateY(-4px) scale(0.7); }
+      50% { transform: translateX(-15px) translateY(0px) scale(0.7); }
+      75% { transform: translateX(-8px) translateY(4px) scale(0.7); }
+      100% { transform: translateX(0px) translateY(0px) scale(0.7); }
+    }
+    @keyframes swimAcross1 {
+      0% { transform: translateX(-60px) translateY(0px); opacity: 0; }
+      10% { opacity: 0.25; }
+      90% { opacity: 0.25; }
+      100% { transform: translateX(60px) translateY(-10px); opacity: 0; }
+    }
+    @keyframes swimAcross2 {
+      0% { transform: translateX(60px) translateY(0px); opacity: 0; }
+      10% { opacity: 0.2; }
+      90% { opacity: 0.2; }
+      100% { transform: translateX(-60px) translateY(10px); opacity: 0; }
+    }
+
+    /* === WAVE === */
+    @keyframes waveMove {
+      0% { transform: translateX(0px); }
+      50% { transform: translateX(-20px); }
+      100% { transform: translateX(0px); }
+    }
+
+    /* === GLOW PULSE === */
+    @keyframes glowPulse {
+      0% { filter: drop-shadow(0 0 3px rgba(88,166,255,0.3)); }
+      50% { filter: drop-shadow(0 0 12px rgba(88,166,255,0.7)); }
+      100% { filter: drop-shadow(0 0 3px rgba(88,166,255,0.3)); }
+    }
+    @keyframes neonPulse {
+      0% { filter: drop-shadow(0 0 2px rgba(188,140,255,0.4)); }
+      50% { filter: drop-shadow(0 0 10px rgba(188,140,255,0.8)); }
+      100% { filter: drop-shadow(0 0 2px rgba(188,140,255,0.4)); }
+    }
+
+    /* === DOT PULSE === */
+    @keyframes dotPulse {
+      0% { r: 5; opacity: 1; }
+      50% { r: 6.5; opacity: 0.7; }
+      100% { r: 5; opacity: 1; }
+    }
+
+    /* === FADE IN === */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === HEARTBEAT === */
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      14% { transform: scale(1.2); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.2); }
+      70% { transform: scale(1); }
+    }
+
+    /* === TWINKLE === */
+    @keyframes twinkle {
+      0% { opacity: 0.1; }
+      50% { opacity: 0.6; }
+      100% { opacity: 0.1; }
+    }
+
+    /* === WIGGLE === */
+    @keyframes wiggle {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(8deg); }
+      75% { transform: rotate(-8deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* === BOUNCE === */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes bounceBig {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.1); }
+    }
+
+    /* === BLINK === */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    /* === SPIN === */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-360deg); }
+    }
+
+    /* === CURSOR BLINK === */
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* === SLIDE IN === */
+    @keyframes slideInLeft {
+      0% { opacity: 0; transform: translateX(-30px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      0% { opacity: 0; transform: translateX(30px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* === SCALE IN === */
+    @keyframes scaleIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* === COLOR SHIFT === */
+    @keyframes colorShift {
+      0% { fill: #58a6ff; }
+      25% { fill: #bc8cff; }
+      50% { fill: #f0883e; }
+      75% { fill: #3fb950; }
+      100% { fill: #58a6ff; }
+    }
+
+    /* === SHAKE === */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+      20%, 40%, 60%, 80% { transform: translateX(2px); }
+    }
+
+    /* === FLOAT UP FADE === */
+    @keyframes floatUpFade {
+      0% { transform: translateY(0); opacity: 0.6; }
+      100% { transform: translateY(-40px); opacity: 0; }
+    }
+
+    /* === ZOOM PULSE === */
+    @keyframes zoomPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* === DASH OFFSET === */
+    @keyframes dashMove {
+      0% { stroke-dashoffset: 100; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    /* === ROTATE WAVE === */
+    @keyframes rotateWave {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* === PULSE OPACITY === */
+    @keyframes pulseOpacity {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
+    }
+
+    /* === GRADIENT SHIFT === */
+    @keyframes gradientShift {
+      0% { stop-color: #58a6ff; }
+      50% { stop-color: #bc8cff; }
+      100% { stop-color: #58a6ff; }
+    }
+
+    /* === ASSIGN ANIMATIONS === */
+    .bubble1 { animation: float1 4s ease-in-out infinite; }
+    .bubble2 { animation: float2 5s ease-in-out infinite; }
+    .bubble3 { animation: float3 3.5s ease-in-out infinite; }
+    .bubble4 { animation: float4 6s ease-in-out infinite; }
+    .bubble5 { animation: float1 4.5s ease-in-out 0.5s infinite; }
+    .bubble6 { animation: float2 5.5s ease-in-out 1s infinite; }
+
+    .fish1 { animation: swim1 3s ease-in-out infinite; }
+    .fish2 { animation: swim2 4s ease-in-out infinite; }
+    .fish-across1 { animation: swimAcross1 8s ease-in-out infinite; }
+    .fish-across2 { animation: swimAcross2 10s ease-in-out 3s infinite; }
+
+    .wave { animation: waveMove 6s ease-in-out infinite; }
+    .wave2 { animation: waveMove 8s ease-in-out 1s infinite reverse; }
+
+    .title-glow { animation: glowPulse 3s ease-in-out infinite; }
+    .neon { animation: neonPulse 2.5s ease-in-out infinite; }
+
+    .card-enter { animation: fadeInUp 0.8s ease-out forwards; }
+    .card-enter-delay-1 { animation: fadeInUp 0.8s ease-out 0.2s forwards; opacity: 0; }
+    .card-enter-delay-2 { animation: fadeInUp 0.8s ease-out 0.4s forwards; opacity: 0; }
+    .card-enter-delay-3 { animation: fadeInUp 0.8s ease-out 0.6s forwards; opacity: 0; }
+    .card-enter-delay-4 { animation: fadeInUp 0.8s ease-out 0.8s forwards; opacity: 0; }
+
+    .dot-1 { animation: dotPulse 2s ease-in-out infinite; }
+    .dot-2 { animation: dotPulse 2s ease-in-out 0.3s infinite; }
+    .dot-3 { animation: dotPulse 2s ease-in-out 0.6s infinite; }
+    .dot-4 { animation: dotPulse 2s ease-in-out 0.9s infinite; }
+
+    .heart { animation: heartbeat 1.5s ease-in-out infinite; transform-origin: center; }
+
+    .star { animation: twinkle 2s ease-in-out infinite; }
+    .star-delay { animation: twinkle 2s ease-in-out 1s infinite; }
+    .star-delay2 { animation: twinkle 2.5s ease-in-out 1.5s infinite; }
+    .star-delay3 { animation: twinkle 3s ease-in-out 0.5s infinite; }
+
+    .wiggle { animation: wiggle 2s ease-in-out infinite; }
+    .wiggle-slow { animation: wiggle 3s ease-in-out 0.5s infinite; }
+    .bounce { animation: bounce 2s ease-in-out infinite; }
+    .bounce-big { animation: bounceBig 2.5s ease-in-out 0.3s infinite; }
+    .blink { animation: blink 1.5s ease-in-out infinite; }
+    .spin { animation: spin 8s linear infinite; transform-origin: center; }
+    .spin-slow { animation: spinSlow 12s linear infinite; transform-origin: center; }
+    .spin-rev { animation: spinReverse 10s linear infinite; transform-origin: center; }
+
+    .cursor { animation: cursorBlink 1s step-end infinite; }
+
+    .slide-left { animation: slideInLeft 0.8s ease-out forwards; }
+    .slide-right { animation: slideInRight 0.8s ease-out forwards; }
+    .slide-left-delay { animation: slideInLeft 0.8s ease-out 0.3s forwards; opacity: 0; }
+    .slide-right-delay { animation: slideInRight 0.8s ease-out 0.5s forwards; opacity: 0; }
+
+    .scale-in { animation: scaleIn 0.6s ease-out forwards; }
+    .scale-in-delay { animation: scaleIn 0.6s ease-out 0.3s forwards; opacity: 0; }
+
+    .shake { animation: shake 3s ease-in-out infinite; }
+
+    .float-up { animation: floatUpFade 3s ease-in-out infinite; }
+    .float-up-delay { animation: floatUpFade 3s ease-in-out 1s infinite; }
+    .float-up-delay2 { animation: floatUpFade 3s ease-in-out 2s infinite; }
+
+    .zoom-pulse { animation: zoomPulse 2s ease-in-out infinite; }
+
+    .dash-move { animation: dashMove 3s linear infinite; }
+
+    .rotate-wave { animation: rotateWave 20s linear infinite; transform-origin: center; }
+
+    .pulse-opacity { animation: pulseOpacity 3s ease-in-out infinite; }
+    .pulse-opacity-delay { animation: pulseOpacity 3s ease-in-out 1.5s infinite; }
+
+    .color-shift { animation: colorShift 5s ease-in-out infinite; }
+  </style>
+
+  <!-- Background -->
+  <rect width="850" height="1020" rx="16" fill="url(#bgGrad)"/>
+
+  <!-- Decorative wave top -->
+  <g class="wave">
+    <path d="M0,0 L850,0 L850,60 Q800,90 750,60 Q700,30 650,60 Q600,90 550,60 Q500,30 450,60 Q400,90 350,60 Q300,30 250,60 Q200,90 150,60 Q100,30 50,60 Q25,75 0,60 Z" fill="url(#waveGrad)" opacity="0.15"/>
+  </g>
+  <g class="wave2">
+    <path d="M0,10 L850,10 L850,55 Q800,80 750,55 Q700,30 650,55 Q600,80 550,55 Q500,30 450,55 Q400,80 350,55 Q300,30 250,55 Q200,80 150,55 Q100,30 50,55 Q25,65 0,55 Z" fill="url(#accentGrad)" opacity="0.06"/>
+  </g>
+
+  <!-- Floating bubbles (more of them) -->
+  <circle class="bubble1" cx="780" cy="100" r="8" fill="#58a6ff" opacity="0.15"/>
+  <circle class="bubble2" cx="800" cy="140" r="5" fill="#58a6ff" opacity="0.1"/>
+  <circle class="bubble3" cx="760" cy="170" r="6" fill="#bc8cff" opacity="0.12"/>
+  <circle class="bubble4" cx="820" cy="80" r="4" fill="#58a6ff" opacity="0.08"/>
+  <circle class="bubble5" cx="740" cy="200" r="4" fill="#3fb950" opacity="0.1"/>
+  <circle class="bubble6" cx="810" cy="220" r="6" fill="#f0883e" opacity="0.08"/>
+  <circle class="bubble1" cx="50" cy="150" r="5" fill="#bc8cff" opacity="0.1"/>
+  <circle class="bubble3" cx="30" cy="200" r="3" fill="#58a6ff" opacity="0.08"/>
+
+  <!-- Twinkling stars (more) -->
+  <circle class="star" cx="130" cy="75" r="2" fill="#f0f6fc" opacity="0.3"/>
+  <circle class="star-delay" cx="700" cy="55" r="1.5" fill="#f0f6fc" opacity="0.2"/>
+  <circle class="star" cx="200" cy="45" r="1.5" fill="#f0f6fc" opacity="0.25"/>
+  <circle class="star-delay2" cx="600" cy="80" r="2" fill="#f0f6fc" opacity="0.15"/>
+  <circle class="star-delay3" cx="350" cy="30" r="1.5" fill="#f0f6fc" opacity="0.2"/>
+  <circle class="star" cx="500" cy="50" r="1" fill="#f0f6fc" opacity="0.25"/>
+  <circle class="star-delay" cx="250" cy="90" r="1.5" fill="#f0f6fc" opacity="0.15"/>
+  <circle class="star-delay2" cx="650" cy="100" r="1" fill="#bc8cff" opacity="0.2"/>
+
+  <!-- Floating particles -->
+  <circle class="float-up" cx="150" cy="300" r="2" fill="#58a6ff" opacity="0.3"/>
+  <circle class="float-up-delay" cx="700" cy="350" r="2" fill="#bc8cff" opacity="0.25"/>
+  <circle class="float-up-delay2" cx="400" cy="400" r="1.5" fill="#3fb950" opacity="0.2"/>
+  <circle class="float-up" cx="550" cy="500" r="2" fill="#f0883e" opacity="0.2"/>
+  <circle class="float-up-delay" cx="250" cy="600" r="1.5" fill="#58a6ff" opacity="0.25"/>
+  <circle class="float-up-delay2" cx="650" cy="650" r="2" fill="#bc8cff" opacity="0.2"/>
+  <circle class="float-up" cx="120" cy="750" r="1.5" fill="#3fb950" opacity="0.2"/>
+  <circle class="float-up-delay" cx="730" cy="800" r="2" fill="#f0883e" opacity="0.15"/>
+
+  <!-- === HEADER === -->
+  <text x="425" y="90" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="42" font-weight="bold" fill="#58a6ff" class="title-glow">🐟 Hello, I'm DrYFish!</text>
+
+  <text x="425" y="135" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="20" fill="#c9d1d9">I am a 13 years old (2026) developer who loves C++</text>
+
+  <text x="425" y="162" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#8b949e" font-style="italic">C++ newbie, Linux lover. Work on nothing, Location = nullptr</text>
+
+  <!-- Divider with animated dash -->
+  <line x1="100" y1="180" x2="750" y2="180" stroke="url(#accentGrad)" stroke-width="2" opacity="0.5" stroke-dasharray="10 5" class="dash-move"/>
+
+  <!-- === FUN INTRO SECTION === -->
+  <g class="card-enter">
+    <rect x="60" y="200" width="730" height="130" rx="12" fill="url(#cardGrad)" stroke="#30363d" stroke-width="1" filter="url(#shadow)"/>
+    <text x="90" y="235" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="bold" fill="#f0f6fc">😅 So... who am I?</text>
+
+    <text x="90" y="265" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#c9d1d9">I'm a 13-year-old developer who has a love-hate relationship with semicolons.</text>
+    <text x="90" y="290" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#c9d1d9">I write C++ code that compiles... <tspan fill="#f0883e" font-style="italic">eventually</tspan>.</text>
+    <text x="90" y="315" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#c9d1d9">My location is <tspan fill="#58a6ff" font-family="monospace">nullptr</tspan> because I live inside my IDE. 🏠</text>
+
+    <text x="680" y="235" font-size="24" class="bounce" opacity="0.5">😂</text>
+    <text x="720" y="270" font-size="20" class="wiggle" opacity="0.4">💻</text>
+  </g>
+
+  <!-- === BASIC INFO CARD === -->
+  <g class="card-enter-delay-1">
+    <rect x="60" y="345" width="730" height="170" rx="12" fill="url(#cardGrad)" stroke="#30363d" stroke-width="1" filter="url(#shadow)"/>
+    <text x="90" y="380" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="bold" fill="#f0f6fc">📋 Basic info about me</text>
+
+    <circle class="dot-1" cx="95" cy="410" r="5" fill="#58a6ff"/>
+    <text x="110" y="415" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#c9d1d9"><tspan font-weight="bold" fill="#8b949e">GitHub username:</tspan> <tspan fill="#58a6ff">dryfish09</tspan> <tspan fill="#8b949e" font-size="13">(not a fish, but close enough)</tspan></text>
+
+    <circle class="dot-2" cx="95" cy="440" r="5" fill="#bc8cff"/>
+    <text x="110" y="445" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#c9d1d9"><tspan font-weight="bold" fill="#8b949e">C++ skill status:</tspan> <tspan fill="#f0883e">beginner</tspan> <tspan fill="#8b949e" font-size="13">(but with big dreams)</tspan></text>
+
+    <circle class="dot-3" cx="95" cy="470" r="5" fill="#3fb950"/>
+    <text x="110" y="475" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#c9d1d9"><tspan font-weight="bold" fill="#8b949e">Things I love:</tspan> <tspan fill="#c9d1d9">Coding C++, review code, playing Roblox games</tspan></text>
+
+    <circle class="dot-4" cx="95" cy="500" r="5" fill="#f0883e"/>
+    <text x="110" y="505" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#c9d1d9"><tspan font-weight="bold" fill="#8b949e">Location:</tspan> <tspan fill="#58a6ff" font-family="monospace">nullptr</tspan> <tspan fill="#8b949e" font-size="13">(yes, really — I checked)</tspan></text>
+
+    <text x="700" y="380" font-size="18" class="bounce-big" opacity="0.4">📌</text>
+  </g>
+
+  <!-- === ROADMAP CARD === -->
+  <g class="card-enter-delay-2">
+    <rect x="60" y="540" width="730" height="160" rx="12" fill="url(#cardGrad)" stroke="#30363d" stroke-width="1" filter="url(#shadow)"/>
+    <text x="90" y="575" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="bold" fill="#f0f6fc">🗺️ Roadmap <tspan font-size="14" fill="#8b949e" font-weight="normal">(aka my to-do list that I ignore)</tspan></text>
+
+    <rect x="90" y="595" width="18" height="18" rx="3" fill="none" stroke="#58a6ff" stroke-width="2" class="pulse-opacity"/>
+    <text x="120" y="610" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#c9d1d9">continue learning C++ <tspan fill="#8b949e" font-size="13">(semicolons are my enemy)</tspan></text>
+
+    <rect x="90" y="625" width="18" height="18" rx="3" fill="none" stroke="#58a6ff" stroke-width="2" class="pulse-opacity-delay"/>
+    <text x="120" y="640" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#c9d1d9">learn C# <tspan fill="#8b949e" font-size="13">(because one language isn't enough pain)</tspan></text>
+
+    <rect x="90" y="655" width="18" height="18" rx="3" fill="none" stroke="#58a6ff" stroke-width="2" class="pulse-opacity"/>
+    <text x="120" y="670" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#c9d1d9">do some <tspan font-style="italic" fill="#f0883e">huge</tspan> projects <tspan fill="#8b949e" font-size="13">(after I finish small ones)</tspan></text>
+
+    <text x="700" y="575" font-size="18" class="wiggle-slow" opacity="0.4">🗺️</text>
+  </g>
+
+  <!-- === FUN FACT CARD === -->
+  <g class="card-enter-delay-3">
+    <rect x="60" y="725" width="730" height="140" rx="12" fill="url(#funGrad)" stroke="#30363d" stroke-width="1" filter="url(#shadow)"/>
+    <text x="90" y="760" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="bold" fill="#f0f6fc">💡 Fun facts <tspan font-size="14" fill="#8b949e" font-weight="normal">(100% true, 0% verified)</tspan></text>
+
+    <circle cx="95" cy="795" r="5" fill="#f0883e" class="dot-1"/>
+    <text x="110" y="800" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#c9d1d9">I started coding at 11 with Python, then moved to C++. <tspan fill="#8b949e" font-size="13">Still recovering.</tspan></text>
+
+    <circle cx="95" cy="825" r="5" fill="#f0883e" class="dot-3"/>
+    <text x="110" y="830" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#c9d1d9">I'm not good at English, hate typos but can't prevent them. <tspan fill="#8b949e" font-size="13">Irony at its finest.</tspan></text>
+
+    <circle cx="95" cy="855" r="5" fill="#f0883e" class="dot-2"/>
+    <text x="110" y="860" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#c9d1d9">My code compiles on the first try... <tspan fill="#f85149" font-style="italic">said no one ever.</tspan> 😂</text>
+
+    <text x="690" y="760" font-size="20" class="bounce" opacity="0.4">💡</text>
+  </g>
+
+  <!-- === PROJECT CARD === -->
+  <g class="card-enter-delay-4">
+    <rect x="60" y="885" width="730" height="105" rx="12" fill="url(#cardGrad)" stroke="#30363d" stroke-width="1" filter="url(#shadow)"/>
+    <text x="90" y="920" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="bold" fill="#f0f6fc">🚀 My projects <tspan font-size="14" fill="#8b949e" font-weight="normal">(proudly made with love &amp; bugs)</tspan></text>
+
+    <circle cx="95" cy="950" r="5" fill="#3fb950" class="dot-1"/>
+    <text x="110" y="955" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#c9d1d9"><tspan font-weight="bold" fill="#58a6ff">fih library:</tspan> <tspan fill="#58a6ff" text-decoration="underline">https://github.com/dryfish09/fih</tspan> <tspan fill="#8b949e" font-size="13">(it works... mostly)</tspan></text>
+
+    <circle cx="95" cy="978" r="5" fill="#bc8cff" class="dot-2"/>
+    <text x="110" y="983" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#c9d1d9"><tspan font-weight="bold" fill="#bc8cff">Pinned:</tspan> <tspan fill="#c9d1d9">NtAI, ILib.Random, ZalithLauncher2</tspan> <tspan fill="#8b949e" font-size="13">(and 54 other repos I forgot about)</tspan></text>
+
+    <text x="700" y="920" font-size="18" class="bounce-big" opacity="0.4">🚀</text>
+  </g>
+
+  <!-- === FOOTER === -->
+  <line x1="100" y1="1010" x2="750" y2="1010" stroke="url(#accentGrad)" stroke-width="2" opacity="0.5" stroke-dasharray="8 4" class="dash-move"/>
+
+  <text x="425" y="1045" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#8b949e">
+    Made with <tspan fill="#f85149" class="heart">❤</tspan> by <tspan fill="#58a6ff">dryfish09</tspan>, written with all of my English skill
+    <tspan fill="#8b949e" font-size="13">(and lots of coffee ☕)</tspan>
+  </text>
+
+  <!-- Decorative bottom wave -->
+  <g class="wave">
+    <path d="M0,1000 L850,1000 L850,1020 Q800,1005 750,1020 Q700,1035 650,1020 Q600,1005 550,1020 Q500,1035 450,1020 Q400,1005 350,1020 Q300,1035 250,1020 Q200,1005 150,1020 Q100,1035 50,1020 Q25,1015 0,1020 Z" fill="url(#waveGrad)" opacity="0.1"/>
+  </g>
+  <g class="wave2">
+    <path d="M0,1005 L850,1005 L850,1020 Q800,1012 750,1020 Q700,1028 650,1020 Q600,1012 550,1020 Q500,1028 450,1020 Q400,1012 350,1020 Q300,1028 250,1020 Q200,1012 150,1020 Q100,1028 50,1020 Q25,1016 0,1020 Z" fill="url(#accentGrad)" opacity="0.06"/>
+  </g>
+
+  <!-- === ANIMATED FISH === -->
+  <!-- Local fish -->
+  <g class="fish1" opacity="0.3">
+    <ellipse cx="730" cy="940" rx="12" ry="6" fill="#58a6ff"/>
+    <polygon points="742,934 752,940 742,946" fill="#58a6ff"/>
+    <circle cx="726" cy="938" r="1.5" fill="#0d1117"/>
+  </g>
+
+  <g class="fish2" opacity="0.2">
+    <ellipse cx="90" cy="960" rx="12" ry="6" fill="#bc8cff"/>
+    <polygon points="78,954 68,960 78,966" fill="#bc8cff"/>
+    <circle cx="94" cy="958" r="1.5" fill="#0d1117"/>
+  </g>
+
+  <!-- Fish swimming across the card -->
+  <g class="fish-across1">
+    <ellipse cx="425" cy="195" rx="10" ry="5" fill="#58a6ff"/>
+    <polygon points="435,190 445,195 435,200" fill="#58a6ff"/>
+    <circle cx="422" cy="193" r="1.2" fill="#0d1117"/>
+  </g>
+
+  <g class="fish-across2">
+    <ellipse cx="425" cy="700" rx="10" ry="5" fill="#bc8cff"/>
+    <polygon points="415,695 405,700 415,705" fill="#bc8cff"/>
+    <circle cx="428" cy="698" r="1.2" fill="#0d1117"/>
+  </g>
+
+  <!-- === ONLINE STATUS === -->
+  <circle cx="760" cy="305" r="6" fill="#3fb950" class="dot-1"/>
+  <text x="745" y="310" text-anchor="end" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#3fb950">online</text>
+
+  <!-- === FLOATING EMOJI DECORATIONS === -->
+  <text x="680" y="250" font-size="20" class="bounce" opacity="0.4">😂</text>
+  <text x="720" y="520" font-size="18" class="wiggle" opacity="0.3">☕</text>
+  <text x="100" y="700" font-size="16" class="bounce" opacity="0.25">🐛</text>
+  <text x="150" y="380" font-size="14" class="spin-slow" opacity="0.2">⚙️</text>
+  <text x="700" y="850" font-size="16" class="wiggle-slow" opacity="0.25">🧠</text>
+  <text x="80" y="920" font-size="14" class="bounce" opacity="0.2">🐟</text>
+  <text x="750" y="460" font-size="16" class="blink" opacity="0.3">✨</text>
+  <text x="50" y="550" font-size="14" class="spin-rev" opacity="0.2">⭐</text>
+  <text x="780" y="700" font-size="16" class="shake" opacity="0.2">🔧</text>
+
+  <!-- === NEON ACCENT DOTS === -->
+  <circle class="pulse-opacity" cx="60" cy="200" r="3" fill="#58a6ff" opacity="0.4"/>
+  <circle class="pulse-opacity-delay" cx="790" cy="345" r="3" fill="#bc8cff" opacity="0.4"/>
+  <circle class="pulse-opacity" cx="60" cy="540" r="3" fill="#3fb950" opacity="0.4"/>
+  <circle class="pulse-opacity-delay" cx="790" cy="725" r="3" fill="#f0883e" opacity="0.4"/>
+  <circle class="pulse-opacity" cx="60" cy="885" r="3" fill="#58a6ff" opacity="0.4"/>
+</svg>
