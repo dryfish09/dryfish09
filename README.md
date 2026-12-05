@@ -1,1 +1,1 @@
-[!Stuff](./README.svg)
+![Stuff](./README.svg)
